@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Roots Family Daycare | Clinton, MA</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sun: #FFB830;
+    --sky: #4BBDE8;
+    --grass: #5CB85C;
+    --coral: #FF7E5F;
+    --mint: #A8E6CF;
+    --lavender: #C8A8E9;
+    --cream: #FFF8F0;
+    --dark: #2D3748;
+    --text: #4A5568;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+    background: white;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--grass), var(--mint));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .logo-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--grass);
+    line-height: 1.1;
+  }
+  .logo-sub {
+    font-size: 0.65rem;
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--grass); }
+  .nav-cta {
+    background: var(--coral);
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 25px;
+    font-weight: 800 !important;
+  }
+  .nav-cta:hover { background: #ff6a47; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #FFF8F0 0%, #E8F8F0 50%, #E8F4FF 100%);
+    padding: 5rem 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    min-height: 580px;
+    position: relative;
+    overflow: hidden;
+    flex-wrap: wrap;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,184,48,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 520px; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--mint);
+    color: #2d6a4f;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.35rem 1rem;
+    border-radius: 25px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3.2rem;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 span { color: var(--grass); }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--coral);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(255,126,95,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,126,95,0.45); }
+  .btn-secondary {
+    background: white;
+    color: var(--grass);
+    padding: 0.85rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 800;
+    border: 2.5px solid var(--grass);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--grass); color: white; }
+
+  .hero-visual {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    flex-shrink: 0;
+  }
+  .hero-circle {
+    width: 280px; height: 280px;
+    background: linear-gradient(135deg, var(--mint), var(--sky));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 100px;
+    animation: float 3s ease-in-out infinite;
+    margin: 20px auto;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .floating-badge {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    white-space: nowrap;
+  }
+  .fb1 { top: 20px; right: 0; color: var(--coral); }
+  .fb2 { bottom: 40px; left: -10px; color: var(--grass); }
+  .fb3 { top: 120px; right: -20px; color: var(--sky); }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--dark);
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .trust-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.4rem;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .about-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+  }
+  .provider-avatar {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--lavender), var(--sky));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 1.25rem;
+  }
+  .provider-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+  }
+  .provider-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.5px;
+  }
+  .cred-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+  .tag {
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .tag-green { background: #e8f5e9; color: #2e7d32; }
+  .tag-blue { background: #e3f2fd; color: #1565c0; }
+  .tag-purple { background: #f3e5f5; color: #6a1b9a; }
+  .tag-orange { background: #fff3e0; color: #e65100; }
+  .about-text p {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--grass);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  .service-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+  .service-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+  .service-desc { font-size: 0.9rem; color: var(--text); line-height: 1.6; }
+
+  /* SCHEDULE */
+  .schedule { background: linear-gradient(135deg, #f0f9ff, #f0fff4); }
+  .schedule-list { margin-top: 2.5rem; display: grid; gap: 1rem; }
+  .schedule-item {
+    display: flex; align-items: center; gap: 1.5rem;
+    background: white;
+    border-radius: 16px;
+    padding: 1.25rem 1.75rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .schedule-time {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: var(--coral);
+    min-width: 90px;
+  }
+  .schedule-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .schedule-activity { font-size: 0.95rem; font-weight: 700; color: var(--dark); }
+
+  /* RATES */
+  .rates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+    align-items: center;
+  }
+  .rate-card {
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .rate-card.featured {
+    background: var(--dark);
+    color: white;
+    transform: scale(1.04);
+  }
+  .rate-card:not(.featured) {
+    background: white;
+    border: 2px solid #eee;
+  }
+  .rate-badge {
+    display: inline-block;
+    background: var(--sun);
+    color: #7a4800;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .rate-age {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+  .rate-price {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.4rem;
+    color: var(--coral);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .rate-card.featured .rate-price { color: var(--sun); }
+  .rate-period { font-size: 0.85rem; opacity: 0.7; margin-bottom: 1.25rem; }
+  .rate-features { list-style: none; text-align: left; }
+  .rate-features li {
+    padding: 0.4rem 0;
+    font-size: 0.88rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .rate-features li::before { content: '✓'; color: var(--grass); font-weight: 900; }
+  .rate-card.featured .rate-features li::before { color: var(--mint); }
+
+  /* ENROLL */
+  .enroll {
+    background: linear-gradient(135deg, var(--grass), #38a169);
+    color: white;
+    text-align: center;
+  }
+  .enroll .section-label { color: var(--mint); }
+  .enroll .section-title { color: white; }
+  .enroll .section-desc { color: rgba(255,255,255,0.85); max-width: 500px; margin: 0 auto 2.5rem; }
+  .enroll-form {
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .form-row { margin-bottom: 1.25rem; }
+  .form-row label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--mint);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.3px;
+  }
+  .form-row input,
+  .form-row select,
+  .form-row textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-row input::placeholder,
+  .form-row textarea::placeholder { color: rgba(255,255,255,0.5); }
+  .form-row input:focus,
+  .form-row select:focus,
+  .form-row textarea:focus { border-color: var(--sun); }
+  .form-row select option { background: var(--dark); color: white; }
+  .form-submit {
+    width: 100%;
+    background: var(--sun);
+    color: #7a4800;
+    border: none;
+    padding: 1rem;
+    border-radius: 30px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.8);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--mint);
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline { font-size: 0.9rem; margin-bottom: 1.5rem; opacity: 0.7; }
+  .footer-contact {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .footer-contact a { color: var(--sun); text-decoration: none; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.25rem;
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { flex-direction: column; text-align: center; padding: 3rem 1.5rem; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero-btns { justify-content: center; }
+    .hero-visual { width: 240px; height: 240px; }
+    .hero-circle { width: 200px; height: 200px; font-size: 70px; }
+    .nav-links { display: none; }
+    .section-title { font-size: 1.9rem; }
+    .trust-bar { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🌱</div>
+    <div>
+      <div class="logo-text">Little Roots</div>
+      <div class="logo-sub">Family Daycare</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#schedule">Daily Schedule</a></li>
+    <li><a href="#rates">Rates</a></li>
+    <li><a href="#enroll" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🏡 Licensed Home-Based Care · Clinton, MA</div>
+    <h1>Where Little <span>Roots</span> Grow Into Big Dreams</h1>
+    <p>A nurturing, inclusive home daycare environment for children of all abilities. Specializing in behavioral support, autism care, and early childhood development — run by a certified, passionate team.</p>
+    <div class="hero-btns">
+      <a href="#enroll" class="btn-primary">Schedule a Tour</a>
+      <a href="#about" class="btn-secondary">Meet Our Team</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">🌳</div>
+    <div class="floating-badge fb1">🎨 Ages 0–12</div>
+    <div class="floating-badge fb2">✅ EEC Licensed</div>
+    <div class="floating-badge fb3">❤️ Special Needs Friendly</div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-dot"></div>CPR & First Aid Certified</div>
+  <div class="trust-item"><div class="trust-dot"></div>Medication Administration (MAP)</div>
+  <div class="trust-item"><div class="trust-dot"></div>Board Certified (BC)</div>
+  <div class="trust-item"><div class="trust-dot"></div>Crisis Training (C-Train)</div>
+  <div class="trust-item"><div class="trust-dot"></div>Autism & Behavioral Support</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label">Meet Your Provider</div>
+    <h2 class="section-title">Care You Can Trust, From Someone Who's Trained For It</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="provider-avatar">JK</div>
+        <div class="provider-name">Julie Khol</div>
+        <div class="provider-title">Lead Provider & Co-Founder</div>
+        <div class="cred-tags">
+          <span class="tag tag-green">✓ CPR & First Aid</span>
+          <span class="tag tag-blue">✓ MAP Certified</span>
+          <span class="tag tag-purple">✓ Board Certified (BC)</span>
+          <span class="tag tag-orange">✓ C-Train Certified</span>
+          <span class="tag tag-green">✓ Autism Support Specialist</span>
+          <span class="tag tag-blue">✓ Behavioral Intervention</span>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text); line-height:1.7;">Julie brings specialized expertise in behavioral health and neurodevelopmental support — giving every child, regardless of ability, the individual attention they deserve.</p>
+      </div>
+      <div class="about-text">
+        <p>At Little Roots Family Daycare, we believe every child deserves a safe, joyful place to grow — especially those who need a little extra support along the way.</p>
+        <p>Our home-based setting means small group sizes, consistent routines, and a deeply personal approach to care. We work closely with families to understand each child's unique needs and build on their strengths every single day.</p>
+        <p>Whether your child is neurotypical or navigating autism, behavioral challenges, or other special needs — you'll find a trained, caring team ready to meet them where they are.</p>
+        <div style="margin-top:1.5rem;">
+          <a href="#enroll" class="btn-primary" style="font-size:0.95rem;">Connect With Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Whole-Child Care, Every Day</h2>
+    <p class="section-desc">From infant care to after-school programs, we provide structured, loving care designed to support growth at every stage.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">👶</div>
+        <div class="service-title">Infant Care</div>
+        <div class="service-desc">Safe, nurturing care for babies 0–18 months with developmental play and consistent routines.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧸</div>
+        <div class="service-title">Toddler Program</div>
+        <div class="service-desc">Language, motor skills, and social development through guided play for ages 1–3.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <div class="service-title">Preschool Prep</div>
+        <div class="service-desc">School-readiness curriculum with literacy, numbers, creativity, and social skills for ages 3–5.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <div class="service-title">Behavioral Support</div>
+        <div class="service-desc">Specialized care for children with autism, ADHD, and behavioral challenges using evidence-based strategies.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💊</div>
+        <div class="service-title">Medication Support</div>
+        <div class="service-desc">MAP-certified administration of prescribed medications with full documentation and parent communication.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏫</div>
+        <div class="service-title">Before & After School</div>
+        <div class="service-desc">Reliable care for school-age children ages 5–12 with homework support and enrichment activities.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+  <div class="section-inner">
+    <div class="section-label">A Typical Day</div>
+    <h2 class="section-title">Structured, Fun & Full of Learning</h2>
+    <p class="section-desc">Consistent routines help all children — especially those with special needs — feel safe, confident, and ready to learn.</p>
+    <div class="schedule-list">
+      <div class="schedule-item">
+        <div class="schedule-time">7:00 AM</div>
+        <div class="schedule-dot" style="background:var(--sun)"></div>
+        <div class="schedule-activity">Arrival & Morning Welcome — greetings, free play, settling in</div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">8:00 AM</div>
+        <div class="schedule-dot" style="background:var(--coral)"></div>
+        <div class="schedule-activity">Breakfast — healthy meal, family-style conversation</div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">9:00 AM</div>
+        <div class="schedule-dot" style="background:var(--sky)"></div>
+        <div class="schedule-activity">Circle Time — songs, stories, calendar, weather</div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">9:30 AM</div>
+        <div class="schedule-dot" style="background:var(--lavender)"></div>
+        <div class="schedule-activity">Learning Activities — literacy, math, sensory play, art</div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">11:00 AM</div>
+        <div class="schedule-dot" style="background:var(--grass)"></div>
+        <div class="schedule-activity">Outdoor Play — gross motor, nature exploration</div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">12:00 PM</div>
+        <div class="schedule-dot" style="background:var(--coral)"></div>
+        <div class="schedule-activity">Lunch — nutritious meal, social skills practice</div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">1:00 PM</div>
+        <div class="schedule-dot" style="background:var(--mint)"></div>
+        <div class="schedule-activity">Rest & Quiet Time — nap or relaxation activities</div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">3:00 PM</div>
+        <div class="schedule-dot" style="background:var(--sun)"></div>
+        <div class="schedule-activity">Afternoon Snack & Creative Play</div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">5:00 PM</div>
+        <div class="schedule-dot" style="background:var(--lavender)"></div>
+        <div class="schedule-activity">Pickup & Daily Report — parent communication</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="rates">
+  <div class="section-inner">
+    <div class="section-label">Transparent Pricing</div>
+    <h2 class="section-title">Simple, Honest Rates</h2>
+    <p class="section-desc">We accept DTA childcare subsidies and CCDF vouchers. Sibling discounts available. Contact us about your specific situation.</p>
+    <div class="rates-grid">
+      <div class="rate-card">
+        <div class="rate-age">Infant / Toddler</div>
+        <div class="rate-price">$290</div>
+        <div class="rate-period">per week · Ages 0–2</div>
+        <ul class="rate-features">
+          <li>Full-day care (7am–5pm)</li>
+          <li>Meals & snacks included</li>
+          <li>Daily activity reports</li>
+          <li>Developmental tracking</li>
+        </ul>
+      </div>
+      <div class="rate-card featured">
+        <div class="rate-badge">⭐ Most Popular</div>
+        <div class="rate-age" style="color:white;">Preschool</div>
+        <div class="rate-price">$250</div>
+        <div class="rate-period">per week · Ages 3–5</div>
+        <ul class="rate-features">
+          <li>Full-day care (7am–5pm)</li>
+          <li>School-readiness curriculum</li>
+          <li>Meals & snacks included</li>
+          <li>Behavioral support available</li>
+        </ul>
+      </div>
+      <div class="rate-card">
+        <div class="rate-age">School Age</div>
+        <div class="rate-price">$175</div>
+        <div class="rate-period">per week · Ages 6–12</div>
+        <ul class="rate-features">
+          <li>Before & after school</li>
+          <li>Homework help</li>
+          <li>Snacks included</li>
+          <li>Summer full-day available</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL -->
+<section class="enroll" id="enroll">
+  <div class="section-inner">
+    <div class="section-label">Get Started</div>
+    <h2 class="section-title">Ready to Join the Little Roots Family?</h2>
+    <p class="section-desc">We'd love to meet you and your child. Fill out the form below and we'll be in touch within 24 hours.</p>
+    <div class="enroll-form">
+      <div class="form-row">
+        <label>Parent / Guardian Name</label>
+        <input type="text" placeholder="Your full name" />
+      </div>
+      <div class="form-row">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(508) 000-0000" />
+      </div>
+      <div class="form-row">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com" />
+      </div>
+      <div class="form-row">
+        <label>Child's Age</label>
+        <select>
+          <option value="">Select age range</option>
+          <option>Infant (0–18 months)</option>
+          <option>Toddler (18 months–3 years)</option>
+          <option>Preschool (3–5 years)</option>
+          <option>School age (6–12 years)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Any special needs or notes?</label>
+        <textarea rows="3" placeholder="Tell us a bit about your child and any special considerations..."></textarea>
+      </div>
+      <button class="form-submit">Send My Inquiry 🌱</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Little Roots Family Daycare</div>
+  <div class="footer-tagline">Where every child's journey begins with love and intention.</div>
+  <div class="footer-contact">
+    <span>📍 Clinton, MA 01510</span>
+    <a href="tel:+15080000000">📞 (508) 000-0000</a>
+    <a href="mailto:hello@littlerootsdaycare.com">✉️ hello@littlerootsdaycare.com</a>
+  </div>
+  <div class="footer-bottom">© 2026 Little Roots Family Daycare · Licensed by MA EEC · All rights reserved</div>
+</footer>
+
+</body>
+</html>
